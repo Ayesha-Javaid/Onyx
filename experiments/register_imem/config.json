@@ -1,0 +1,26 @@
+{
+    "DESIGN_NAME": "onyx_imem",
+
+    "PDK": "ihp-sg13cmos5l",
+    "STD_CELL_LIBRARY": "sg13cmos5l_stdcell",
+
+    "VERILOG_FILES": [
+        "dir::src/onyx_imem.sv"
+    ],
+
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 16.666667,
+
+    "SYNTH_PARAMETERS": [
+        "WIDTH=16",
+        "DEPTH=64"
+    ],
+
+    "SYNTH_STRATEGY": "AREA 0",
+
+    "FP_SIZING": "relative",
+    "FP_CORE_UTIL": 40,
+    "FP_ASPECT_RATIO": 1.0,
+
+    "PL_TARGET_DENSITY_PCT": 50
+}

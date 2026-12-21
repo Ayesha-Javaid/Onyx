@@ -1,0 +1,83 @@
+{
+    "DESIGN_NAME": "onyx_imem",
+
+    "PDK": "ihp-sg13cmos5l",
+    "STD_CELL_LIBRARY": "sg13cmos5l_stdcell",
+
+    "VERILOG_FILES": [
+        "/home/ayeshatalha/librelane/mydesign/Onyx/experiments/sram_imem/src/onyx_imem.sv"
+    ],
+
+    "VERILOG_DEFINES": [
+        "ONYX_IHP"
+    ],
+
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 16.666667,
+
+    "SYNTH_STRATEGY": "AREA 0",
+
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 450, 300],
+
+    "PL_TARGET_DENSITY_PCT": 45,
+
+    "VDD_NETS": ["VPWR"],
+    "GND_NETS": ["VGND"],
+
+    "MACROS": {
+        "RM_IHPSG13_1P_256x16_c2_bm_bist": {
+
+            "instances": {
+                "u_imem": {
+                    "location": [100, 90],
+                    "orientation": "N"
+                }
+            },
+
+            "vh": [
+                "/home/ayeshatalha/librelane/mydesign/Onyx/experiments/sram_imem/src/onyx_sram_bb.v"
+            ],
+
+            "gds": [
+                "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/gds/RM_IHPSG13_1P_256x16_c2_bm_bist.gds"
+            ],
+
+            "lef": [
+                "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_256x16_c2_bm_bist.lef"
+            ],
+
+            "lib": {
+
+                "nom_typ_1p20V_25C": [
+                    "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x16_c2_bm_bist_typ_1p20V_25C.lib"
+                ],
+
+                "nom_slow_1p08V_125C": [
+                    "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x16_c2_bm_bist_slow_1p08V_125C.lib"
+                ],
+
+                "nom_fast_1p32V_m40C": [
+                    "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x16_c2_bm_bist_fast_1p32V_m55C.lib"
+                ]
+            }
+        }
+    },
+
+    "PDN_MACRO_CONNECTIONS": [
+        "u_imem VPWR VGND VDD! VSS!",
+        "u_imem VPWR VGND VDDARRAY! VSS!"
+    ],
+"RUN_MAGIC_STREAMOUT": true,
+"RUN_MAGIC_WRITE_LEF": true,
+
+"RUN_KLAYOUT_STREAMOUT": true,
+"RUN_KLAYOUT_XOR": true,
+
+"RUN_MAGIC_DRC": false,
+"RUN_KLAYOUT_DRC": true,
+
+"ERROR_ON_ILLEGAL_OVERLAPS": true,
+
+"KLAYOUT_DRC_RUNSET": "/home/ayeshatalha/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc"
+}
