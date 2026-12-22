@@ -32,7 +32,6 @@ module onyx_decoder(
       end
       onyx_pkg::JMP: begin
         imm = instr[7:0];
-        illegal = instr[11:8] != 0;
       end
       onyx_pkg::PIN: begin
         pin_id = instr[11:9];
@@ -40,7 +39,15 @@ module onyx_decoder(
         extra = {6'b0, instr[5:0]};
         illegal = pin_mode == 7;
       end
-      onyx_pkg::HALT: illegal = instr[11:0] != 0;
+      onyx_pkg::MOV: illegal = instr[11:8]>6 || instr[7:4]>8 || instr[3:0]!=0;
+      onyx_pkg::WAIT_OP: illegal = instr[5:0]!=0;
+      onyx_pkg::LOOP: begin imm=instr[7:0]; illegal=instr[10:8]!=0; end
+      onyx_pkg::PUSH, onyx_pkg::PULL: illegal = instr[10:9]!=0 || instr[6:0]!=0;
+      onyx_pkg::EVENT_OP: illegal = instr[6:0]!=0;
+      onyx_pkg::TIME_OP: illegal = instr[11:10]!=1 && instr[9:0]!=0;
+      onyx_pkg::ALU: imm=instr[7:0];
+      onyx_pkg::MEASURE: illegal=instr[5:0]!=0;
+      onyx_pkg::CTRL: illegal=instr[11:0]>4;
       default: illegal = 1;
     endcase
   end

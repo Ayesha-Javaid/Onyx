@@ -9,6 +9,8 @@ module tb_engine;
     wire [31:0] isr,osr;
     wire fetch, halted, fault;
     integer i;
+    wire [31:0] tx_data=0; wire [31:0] rx_data; wire tx_valid=0,rx_ready=0; wire tx_ready,rx_valid;
+    wire [7:0] events=0; wire [7:0] event_set,event_clear,flags;
     onyx_engine dut (.*);
     always #8.333333 clk = ~clk;
     always @(posedge clk) if (fetch) instr <= mem[pc];
@@ -27,7 +29,8 @@ module tb_engine;
     localparam [7:0] TX=8'h96, RX=8'h35;
     initial begin
         if ($test$plusargs("waves")) begin
-            $dumpfile("onyx_engine.vcd");
+            if ($test$plusargs("loops")) $dumpfile("loops.vcd");
+            else $dumpfile("onyx_engine.vcd");
             $dumpvars(0,tb_engine);
         end
         $readmemh("firmware/blink.hex",mem,0,2);
@@ -39,9 +42,11 @@ module tb_engine;
                 $fatal(1,"blink cycle %0d",i);
         end
         $display("PASS blink and branch flush");
-        $readmemh("firmware/uart.hex",mem,0,12);
+        if ($test$plusargs("loops")) $readmemh("firmware/uart_loop.hex",mem,0,8);
+        else $readmemh("firmware/uart.hex",mem,0,12);
         boot();
         @(negedge clk); // SET OSR
+        if ($test$plusargs("loops")) @(negedge clk);
         for(i=0;i<660;i=i+1) begin
             @(negedge clk);
             if(pins[0] !== (i<60 ? 1'b1 : FRAME[i/60-1]) || oe!==1 || halted!==0)
@@ -50,9 +55,11 @@ module tb_engine;
         repeat(3) @(negedge clk);
         if({fault,halted,pins[0]}!==3'b011 || osr!==0) $fatal(1,"UART halt");
         $display("PASS UART 0x41, 60 clocks per bit");
-        $readmemh("firmware/spi.hex",mem,0,22);
+        if ($test$plusargs("loops")) $readmemh("firmware/spi_loop.hex",mem,0,11);
+        else $readmemh("firmware/spi.hex",mem,0,22);
         boot();
         repeat(9) @(negedge clk);
+        if ($test$plusargs("loops")) @(negedge clk);
         for(i=0;i<96;i=i+1) begin
             gpio_in[1]=RX[i/12];
             @(negedge clk);
