@@ -23,7 +23,70 @@ module onyx_engine(
     logic [1:0] side;
 
     wire shifting = op == onyx_pkg::IN || op == onyx_pkg::OUT;
-    wire conflict = shifting && side != onyx_pkg::KEEP && pin_id == side_pin;
+    // SET accepts literal lane counts. Store log2(count) independently.
+    logic [1:0] in_width, out_width;
+    wire [1:0] width_code = imm[3] ? 2'd3 : imm[2] ? 2'd2 : imm[1] ? 2'd1 : 2'd0;
+    wire [1:0] lanes = op == onyx_pkg::IN ? in_width : out_width;
+    wire [7:0] sample_bus = gpio_in >> pin_id;
+    logic [7:0] lane_mask, send_bits;
+    // Streaming state. A pending reload reads the FIFO head on the OUT edge.
+    wire [31:0] tx_head;
+    logic [5:0] pull_bits, push_bits, tx_count, rx_count;
+    logic reload;
+    wire [5:0] tx_after = tx_count + (6'd1 << out_width);
+    wire [5:0] rx_after = rx_count + (6'd1 << in_width);
+    wire pull_now = op == onyx_pkg::OUT && reload;
+    wire push_now = op == onyx_pkg::IN && push_bits != 0 && rx_after >= push_bits;
+    wire [31:0] shift_data = reload ? tx_head : osr;
+    logic [31:0] next_isr, next_osr;
+    always @* begin
+        case (lanes)
+        2'd0: begin
+            lane_mask = 8'h01;
+            send_bits = { 7'b0, (shift_left ? shift_data[31:31] : shift_data[0:0]) };
+            next_isr = shift_left ? {isr[30:0], sample_bus[0:0]}
+                                  : {sample_bus[0:0], isr[31:1] };
+            next_osr = shift_left ? shift_data << 1 : shift_data >> 1;
+        end
+        2'd1: begin
+            lane_mask = 8'h03;
+            send_bits = { 6'b0, (shift_left ? shift_data[31:30] : shift_data[1:0]) };
+            next_isr = shift_left ? {isr[29:0], sample_bus[1:0]}
+                                  : {sample_bus[1:0], isr[31:2] };
+            next_osr = shift_left ? shift_data << 2 : shift_data >> 2;
+        end
+        2'd2: begin
+            lane_mask = 8'h0f;
+            send_bits = { 4'b0, (shift_left ? shift_data[31:28] : shift_data[3:0]) };
+            next_isr = shift_left ? {isr[27:0], sample_bus[3:0]}
+                                  : {sample_bus[3:0], isr[31:4] };
+            next_osr = shift_left ? shift_data << 4 : shift_data >> 4;
+        end
+        default: begin
+            lane_mask = 8'hff;
+            send_bits = shift_left ? shift_data[31:24] : shift_data[7:0];
+            next_isr = shift_left ? {isr[23:0], sample_bus[7:0]}
+                                  : {sample_bus[7:0], isr[31:8] };
+            next_osr = shift_left ? shift_data << 8 : shift_data >> 8;
+        end
+        endcase
+    end
+    wire [7:0] group_mask = lane_mask << pin_id;
+    wire overflow = (group_mask >> pin_id) != lane_mask;
+    wire conflict = shifting && (overflow ||
+        (side != onyx_pkg::KEEP && group_mask[side_pin]));
+    logic [7:0] next_pins;
+    always @* begin
+        next_pins = pins;
+        if (op == onyx_pkg::OUT)
+            next_pins = (pins & ~group_mask) | (send_bits << pin_id);
+        case (side)
+            onyx_pkg::LOW:    next_pins[side_pin] = 0;
+            onyx_pkg::HIGH:   next_pins[side_pin] = 1;
+            onyx_pkg::TOGGLE: next_pins[side_pin] = ~pins[side_pin];
+            default: ;
+        endcase
+    end
 
     onyx_decoder dec (.*);
 
@@ -49,21 +112,26 @@ module onyx_engine(
     wire active = rst_n && !halted && valid && remaining==0 && !illegal && !conflict;
 
     wire tx_empty,tx_full,rx_empty,rx_full;
-    wire [31:0] tx_head;
+
     wire [31:0] payload = instr[8:7]==0 ? isr :
                           instr[8:7]==1 ? {16'b0,x} :
                           instr[8:7]==2 ? {16'b0,y} : osr;
     assign tx_ready = rst_n && !tx_full;
     assign rx_valid = rst_n && !rx_empty;
-    onyx_fifo txq(clk,rst_n,tx_data,tx_valid,active && op==onyx_pkg::PULL,
+    onyx_fifo txq(clk,rst_n,tx_data,tx_valid,active && (op==onyx_pkg::PULL || pull_now),
                   tx_head,tx_full,tx_empty);
-    onyx_fifo rxq(clk,rst_n,payload,active && op==onyx_pkg::PUSH,rx_ready,
+    onyx_fifo rxq(clk,rst_n,push_now ? next_isr : payload,
+                  active && (op==onyx_pkg::PUSH || push_now),rx_ready,
                   rx_data,rx_full,rx_empty);
     assign flags = {fault,io_fail,rx_full,tx_empty,late,timeout_flag,carry,z};
     wire [7:0] mask = 8'b1 << sel;
-    wire event_op = active && op==onyx_pkg::EVENT_OP;
-    assign event_set = event_op && mode==0 ? mask : 0;
-    assign event_clear = event_op && (mode==1 || (mode==3 && events[sel])) ? mask : 0;
+    // EVENT has no lane conflict. Only the low seven bits are reserved.
+    wire event_op = rst_n && !halted && valid && (remaining == 0) &&
+                    (instr[15:12] == onyx_pkg::EVENT_OP) && (instr[6:0] == 0);
+    assign event_set = (event_op && mode == 0) ? mask : 8'b0;
+    // Qualify each lane locally to avoid an indexed event read on this path.
+    assign event_clear = (event_op && mode == 1) ? mask :
+                         (event_op && mode == 3) ? (mask & events) : 8'b0;
 
     always @* begin
         case (instr[7:4])
@@ -102,6 +170,8 @@ module onyx_engine(
             3: wait_hit=!gpio_in[sel] && prev[sel];
         endcase
         case (op)
+            onyx_pkg::OUT: stall=pull_now && tx_empty;
+            onyx_pkg::IN: stall=push_now && rx_full;
             onyx_pkg::WAIT_OP: stall=!wait_hit && !expired;
             onyx_pkg::MEASURE: stall=!finished && !expired && !(&width_count);
             onyx_pkg::PUSH: stall=instr[11] && rx_full;
@@ -138,6 +208,9 @@ module onyx_engine(
             limit <= 0;
             isr <= 0;
             osr <= 0;
+            pull_bits <= 0; push_bits <= 0; reload <= 0;
+            tx_count <= 0; rx_count <= 0;
+            in_width <= 0; out_width <= 0;
             pc <= 0;
             valid <= 0;
             remaining <= 0;
@@ -181,27 +254,39 @@ module onyx_engine(
                                 5: oe <= imm;
                                 6: limit[7:0] <= imm;
                                 7: limit[15:8] <= imm;
-                                8: osr <= {24'b0, imm};
+                                8: begin osr <= {24'b0, imm}; reload <= 0; tx_count <= 0; end
+                                9: in_width <= width_code;
+                                10: out_width <= width_code;
+                                11: begin
+                                    pull_bits <= imm[5:0];
+                                    tx_count <= 0;
+                                    reload <= imm != 0;
+                                end
+                                12: begin
+                                    push_bits <= imm[5:0];
+                                    rx_count <= 0;
+                                    if (imm != 0) isr <= 0;
+                                end
                                 default: ;
                             endcase
                         end
                         onyx_pkg::IN, onyx_pkg::OUT: begin
                             // Commit once. SRAM holds the following word during stalls.
                             remaining <= extra;
-                            if (op == onyx_pkg::IN)
-                                isr <= shift_left ? {isr[30:0], gpio_in[pin_id]}
-                                                  : {gpio_in[pin_id], isr[31:1]};
-                            else begin
-                                pins[pin_id] <= shift_left ? osr[31] : osr[0];
-                                osr <= shift_left ? osr << 1 : osr >> 1;
+                            pins <= next_pins;
+                            if (op == onyx_pkg::IN) begin
+                                isr <= push_now ? 32'b0 : next_isr;
+                                if (push_bits != 0)
+                                    rx_count <= push_now ? 6'd0 : rx_after;
+                                if (push_now) io_fail <= 0;
+                            end else begin
+                                osr <= next_osr;
+                                if (pull_bits != 0) begin
+                                    reload <= tx_after >= pull_bits;
+                                    tx_count <= tx_after >= pull_bits ? 6'd0 : tx_after;
+                                end
+                                if (pull_now) io_fail <= 0;
                             end
-                            // Only change the latch. Firmware controls direction.
-                            case (side)
-                                onyx_pkg::LOW: pins[side_pin] <= 0;
-                                onyx_pkg::HIGH: pins[side_pin] <= 1;
-                                onyx_pkg::TOGGLE: pins[side_pin] <= ~pins[side_pin];
-                                default: ;
-                            endcase
                         end
                         onyx_pkg::PIN: begin
                             remaining <= extra;
@@ -232,8 +317,8 @@ module onyx_engine(
                         onyx_pkg::MOV: case (sub)
                             0: x<=source[15:0];
                             1: y<=source[15:0];
-                            2: isr<=source;
-                            3: osr<=source;
+                            2: begin isr<=source; rx_count<=0; end
+                            3: begin osr<=source; tx_count<=0; reload<=0; end
                             4: pins<=source[7:0];
                             5: oe<=source[7:0];
                             6: limit<=source[15:0];
@@ -258,10 +343,10 @@ module onyx_engine(
                         onyx_pkg::PULL: begin
                             io_fail <= tx_empty;
                             if (!tx_empty) case (instr[8:7])
-                                0: osr<=tx_head;
+                                0: begin osr<=tx_head; tx_count<=0; reload<=0; end
                                 1: x<=tx_head[15:0];
                                 2: y<=tx_head[15:0];
-                                3: isr<=tx_head;
+                                3: begin isr<=tx_head; rx_count<=0; end
                             endcase
                         end
                         onyx_pkg::EVENT_OP: ; // fabric samples combinational strobes
@@ -272,8 +357,8 @@ module onyx_engine(
                         endcase
                         onyx_pkg::CTRL: case (instr[3:0])
                             0: halted<=1;
-                            1: isr<=0;
-                            2: osr<=0;
+                            1: begin isr<=0; rx_count<=0; end
+                            2: begin osr<=0; tx_count<=0; reload<=pull_bits!=0; end
                             3: begin z<=0; carry<=0; late<=0; timeout_flag<=0; io_fail<=0; end
                             4: begin z<=x==y; carry<=x>=y; end
                             default: ;
