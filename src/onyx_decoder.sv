@@ -22,7 +22,9 @@ module onyx_decoder(
       onyx_pkg::SET: begin
         dst = instr[11:8];
         imm = instr[7:0];
-        illegal = dst > 8;
+        illegal = dst > 12 ||
+            (dst >= 11 && imm != 0 && imm != 8 && imm != 16 && imm != 32) ||
+            (dst >= 9 && dst <= 10 && imm != 1 && imm != 2 && imm != 4 && imm != 8);
       end
       onyx_pkg::IN, onyx_pkg::OUT: begin
         pin_id = instr[11:9];

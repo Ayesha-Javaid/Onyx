@@ -1,3 +1,19 @@
+# Onyx v0.6
+
+Onyx is a dual-engine programmable protocol emulator targeting 60 MHz on IHP SG13 CMOS5L. Each engine fetches 16-bit instructions from its own 256-word SRAM. A JTAG host loads firmware and accesses FIFOs through the memory map in `src/onyx_dual.sv`. The integrated RTL entry point is `src/onyx_top.sv`.
+
+## Simulation
+
+Run `bash test/run_onyx.sh` with Icarus Verilog. Add `+full` to exercise all 256 UART bytes. The default uses generic RAM. To test IHP SRAM, set `SRAM_VERILOG` to a directory containing both `core_behavioral_bm_bist.v` and `RM_IHPSG13_1P_256x16_c2_bm_bist.v`.
+
+The tests cover instruction decoding, parallel shifts, streaming, both engines, UART loopback, SPI mode 0 and I2C address acknowledgment. USB ACK and Manchester tests check fixed digital waveforms only.
+
+## Physical implementation checkpoint
+
+The standalone JTAG top in run `onyx_1798103347` achieved +1.664 ns setup slack and +0.117 ns hold slack at 60 MHz with fallback SDC constraints. Estimated Fmax was 66.65 MHz. Standard cells occupied 222,738 µm² and the SRAM pair occupied 56,254 µm². LVS passed and KLayout reported zero DRC errors. Signoff remains open with four slew violations, four fanout violations and 58,595 Magic DRC markers.
+
+For an existing LibreLane setup, run `python3 src/gds.py /path/to/my_config.json` with PDK_ROOT exported. This helper requires a local onyx_dual configuration with absolute macro paths and both SRAM placements. The Tiny Tapeout template workflows below are separate from this standalone run.
+
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
 # Tiny Tapeout Verilog Project Template
