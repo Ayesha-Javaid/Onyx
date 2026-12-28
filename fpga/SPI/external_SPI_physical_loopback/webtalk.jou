@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Mon Dec 28 15:55:09 2026
+# Process ID: 14912
+# Current directory: d:/onyx/fpga/external_SPI_physical_loopback
+# Command line: wbtcv.exe -mode batch -source D:/onyx/fpga/external_SPI_physical_loopback/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace
+# Log file: d:/onyx/fpga/external_SPI_physical_loopback/webtalk.log
+# Journal file: d:/onyx/fpga/external_SPI_physical_loopback\webtalk.jou
+#-----------------------------------------------------------
+source D:/onyx/fpga/external_SPI_physical_loopback/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace

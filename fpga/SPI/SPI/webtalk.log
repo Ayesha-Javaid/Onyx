@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Webtalk v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Sat Dec 26 19:17:40 2026
+# Process ID: 15100
+# Current directory: D:/onyx/fpga/SPI
+# Command line: wbtcv.exe -mode batch -source D:/onyx/fpga/SPI/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace
+# Log file: D:/onyx/fpga/SPI/webtalk.log
+# Journal file: D:/onyx/fpga/SPI\webtalk.jou
+#-----------------------------------------------------------
+source D:/onyx/fpga/SPI/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Sat Dec 26 19:17:40 2026...

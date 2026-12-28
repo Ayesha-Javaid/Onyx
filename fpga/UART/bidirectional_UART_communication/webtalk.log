@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Webtalk v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Mon Dec 28 15:13:14 2026
+# Process ID: 3336
+# Current directory: d:/onyx/fpga/bidirectional_UART_communication
+# Command line: wbtcv.exe -mode batch -source D:/onyx/fpga/bidirectional_UART_communication/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace
+# Log file: d:/onyx/fpga/bidirectional_UART_communication/webtalk.log
+# Journal file: d:/onyx/fpga/bidirectional_UART_communication\webtalk.jou
+#-----------------------------------------------------------
+source D:/onyx/fpga/bidirectional_UART_communication/vivado100/Onyx.hw/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Mon Dec 28 15:13:14 2026...

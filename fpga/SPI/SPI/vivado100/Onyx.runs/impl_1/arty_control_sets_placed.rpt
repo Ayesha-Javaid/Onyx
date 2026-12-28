@@ -1,0 +1,135 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
+| Date         : Sat Dec 26 18:27:43 2026
+| Host         : DESKTOP-LQL7JHU running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file arty_control_sets_placed.rpt
+| Design       : arty
+| Device       : xc7a100t
+------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    57 |
+|    Minimum number of control sets                        |    57 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    68 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    57 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     3 |
+| >= 6 to < 8        |     9 |
+| >= 8 to < 10       |    18 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     3 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    23 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               3 |            3 |
+| No           | No                    | Yes                    |               4 |            1 |
+| No           | Yes                   | No                     |             187 |          100 |
+| Yes          | No                    | No                     |              38 |           10 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             524 |          284 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+-------------------------------------------+------------------------------------+------------------+----------------+--------------+
+| Clock Signal |               Enable Signal               |          Set/Reset Signal          | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------+-------------------------------------------+------------------------------------+------------------+----------------+--------------+
+|  clk         |                                           |                                    |                3 |              3 |         1.00 |
+|  clk         |                                           | ready[3]_i_1_n_0                   |                1 |              4 |         4.00 |
+|  clk         | chip/ish[3]_i_1_n_0                       |                                    |                1 |              4 |         4.00 |
+|  clk         | chip/ir[3]_i_2_n_0                        | chip/ir[3]_i_1_n_0                 |                1 |              4 |         4.00 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_0[0]       | chip/core/engine0/txq/SR[0]        |                2 |              6 |         3.00 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_0[0]       | chip/core/engine1/txq/ready_reg[3] |                3 |              6 |         2.00 |
+|  clk         | chip/core/engine0/rxq/valid_reg_1[0]      | chip/core/engine0/txq/SR[0]        |                1 |              6 |         6.00 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_1[0]       | chip/core/engine1/txq/ready_reg[3] |                2 |              6 |         3.00 |
+|  clk         | chip/core/engine0/rxq/valid_reg_0[0]      | chip/core/engine0/txq/SR[0]        |                4 |              6 |         1.50 |
+|  clk         | chip/core/engine1/rxq/valid_reg_2[0]      | chip/core/engine1/txq/ready_reg[3] |                3 |              6 |         2.00 |
+|  clk         | chip/core/side0[2]_i_1_n_0                | chip/core/shared_events/SR[0]      |                1 |              6 |         6.00 |
+|  clk         | chip/core/engine0/txq/E[0]                | chip/core/engine0/txq/SR[0]        |                4 |              7 |         1.75 |
+|  clk         | chip/core/engine1/rxq/valid_reg_1[0]      | chip/core/engine1/txq/ready_reg[3] |                5 |              7 |         1.40 |
+|  clk         |                                           | chip/core/engine0/oe[7]_i_1_n_0    |                5 |              8 |         1.60 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_4[1]       | chip/core/engine1/txq/ready_reg[3] |                5 |              8 |         1.60 |
+|  clk         |                                           | chip/core/engine1/oe[7]_i_1__0_n_0 |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine1/rxq/valid_reg_3[1]      | chip/core/engine1/txq/ready_reg[3] |                4 |              8 |         2.00 |
+|  clk         | chip/core/engine1/rxq/valid_reg_3[0]      | chip/core/engine1/txq/ready_reg[3] |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine0/prev[7]_i_1_n_0         |                                    |                2 |              8 |         4.00 |
+|  clk         | chip/core/engine0/rxq/halted_reg_inv_2[0] | chip/core/engine0/txq/SR[0]        |                6 |              8 |         1.33 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_7[1]       | chip/core/engine0/txq/SR[0]        |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_2[1]       | chip/core/engine0/txq/SR[0]        |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_7[0]       | chip/core/engine0/txq/SR[0]        |                6 |              8 |         1.33 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_6[1]       | chip/core/engine0/txq/SR[0]        |                5 |              8 |         1.60 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_6[0]       | chip/core/engine0/txq/SR[0]        |                5 |              8 |         1.60 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_2[0]       | chip/core/engine0/txq/SR[0]        |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine1/prev[7]_i_1__0_n_0      |                                    |                2 |              8 |         4.00 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_6[0]       | chip/core/engine1/txq/ready_reg[3] |                6 |              8 |         1.33 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_4[0]       | chip/core/engine1/txq/ready_reg[3] |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine1/rxq/mem1_reg_6[1]       | chip/core/engine1/txq/ready_reg[3] |                7 |              8 |         1.14 |
+|  clk         | chip/core/engine1/rxq/halted_reg_inv_2[0] | chip/core/engine1/txq/ready_reg[3] |                7 |              9 |         1.29 |
+|  clk         | idx[11]_i_1_n_0                           | chip/core/shared_events/SR[0]      |                5 |             12 |         2.40 |
+|  clk         | chip/core/engine0/rxq/halted_reg_inv      | chip/core/engine0/txq/SR[0]        |                3 |             12 |         4.00 |
+|  clk         | chip/core/engine1/rxq/halted_reg_inv      | chip/core/engine1/txq/ready_reg[3] |                3 |             12 |         4.00 |
+|  clk         | chip/core/engine0/p_2_in                  | chip/core/engine0/txq/SR[0]        |                4 |             16 |         4.00 |
+|  clk         | chip/core/FSM_onehot_state_reg[15]        | chip/core/rd1_reg_0                |                3 |             16 |         5.33 |
+|  clk         | chip/core/owner[7]_i_1_n_0                | chip/core/shared_events/SR[0]      |                9 |             16 |         1.78 |
+|  clk         | chip/rise                                 | chip/core/shared_events/SR[0]      |                5 |             16 |         3.20 |
+|  clk         | chip/core/engine0/rxq/halted_reg_inv_0[0] | chip/core/engine0/txq/SR[0]        |                6 |             16 |         2.67 |
+|  clk         | chip/core/engine1/rxq/halted_reg_inv_1[0] | chip/core/engine1/txq/ready_reg[3] |                4 |             16 |         4.00 |
+|  clk         | chip/core/engine1/rxq/halted_reg_inv_0[0] | chip/core/engine1/txq/ready_reg[3] |                6 |             16 |         2.67 |
+|  clk         | chip/core/engine1/p_2_in                  | chip/core/engine1/txq/ready_reg[3] |                4 |             16 |         4.00 |
+|  clk         | chip/core/engine0/rxq/halted_reg_inv_1[0] | chip/core/engine0/txq/SR[0]        |                4 |             16 |         4.00 |
+|  clk         | chip/core/FSM_onehot_state_reg[15]        |                                    |                5 |             18 |         3.60 |
+|  clk         |                                           | chip/core/engine1/txq/ready_reg[3] |               22 |             31 |         1.41 |
+|  clk         |                                           | chip/core/result[31]_i_1_n_0       |               16 |             32 |         2.00 |
+|  clk         |                                           | chip/core/engine0/txq/SR[0]        |               19 |             32 |         1.68 |
+|  clk         | chip/core/engine1/rxq/valid_reg[0]        | chip/core/engine1/txq/ready_reg[3] |               28 |             32 |         1.14 |
+|  clk         | chip/core/engine1/rxq/valid_reg_4[0]      | chip/core/engine1/txq/ready_reg[3] |               22 |             32 |         1.45 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_4[0]       | chip/core/engine0/txq/SR[0]        |               23 |             32 |         1.39 |
+|  clk         | chip/core/engine0/rxq/mem0_reg_3[0]       | chip/core/engine0/txq/SR[0]        |               22 |             32 |         1.45 |
+|  clk         | chip/dr[43]_i_1_n_0                       | chip/core/shared_events/SR[0]      |               21 |             43 |         2.05 |
+|  clk         | chip/core/engine1/rxq/p_1_in__0           |                                    |                6 |             48 |         8.00 |
+|  clk         | chip/core/engine1/txq/p_1_in              |                                    |                6 |             48 |         8.00 |
+|  clk         | chip/core/engine0/rxq/p_1_in__0           |                                    |                6 |             48 |         8.00 |
+|  clk         | chip/core/engine0/txq/p_1_in              |                                    |                6 |             48 |         8.00 |
+|  clk         |                                           | chip/core/shared_events/SR[0]      |               31 |             76 |         2.45 |
++--------------+-------------------------------------------+------------------------------------+------------------+----------------+--------------+
+
+

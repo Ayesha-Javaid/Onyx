@@ -1,0 +1,636 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "60000001"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "core/scope",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "AAFE5F6495E656D6BC71AB030A347749",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "core/synced",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/synced[1]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "core/gpio_out",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/gpio_out[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "core/pc1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/pc1[7]"
+                                            },
+                                            {
+                                                "name": "core/pc1[6]"
+                                            },
+                                            {
+                                                "name": "core/pc1[5]"
+                                            },
+                                            {
+                                                "name": "core/pc1[4]"
+                                            },
+                                            {
+                                                "name": "core/pc1[3]"
+                                            },
+                                            {
+                                                "name": "core/pc1[2]"
+                                            },
+                                            {
+                                                "name": "core/pc1[1]"
+                                            },
+                                            {
+                                                "name": "core/pc1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "core/pc0",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/pc0[7]"
+                                            },
+                                            {
+                                                "name": "core/pc0[6]"
+                                            },
+                                            {
+                                                "name": "core/pc0[5]"
+                                            },
+                                            {
+                                                "name": "core/pc0[4]"
+                                            },
+                                            {
+                                                "name": "core/pc0[3]"
+                                            },
+                                            {
+                                                "name": "core/pc0[2]"
+                                            },
+                                            {
+                                                "name": "core/pc0[1]"
+                                            },
+                                            {
+                                                "name": "core/pc0[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 15,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "core/instr1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/instr1[15]"
+                                            },
+                                            {
+                                                "name": "core/instr1[14]"
+                                            },
+                                            {
+                                                "name": "core/instr1[13]"
+                                            },
+                                            {
+                                                "name": "core/instr1[12]"
+                                            },
+                                            {
+                                                "name": "core/instr1[11]"
+                                            },
+                                            {
+                                                "name": "core/instr1[10]"
+                                            },
+                                            {
+                                                "name": "core/instr1[9]"
+                                            },
+                                            {
+                                                "name": "core/instr1[8]"
+                                            },
+                                            {
+                                                "name": "core/instr1[7]"
+                                            },
+                                            {
+                                                "name": "core/instr1[6]"
+                                            },
+                                            {
+                                                "name": "core/instr1[5]"
+                                            },
+                                            {
+                                                "name": "core/instr1[4]"
+                                            },
+                                            {
+                                                "name": "core/instr1[3]"
+                                            },
+                                            {
+                                                "name": "core/instr1[2]"
+                                            },
+                                            {
+                                                "name": "core/instr1[1]"
+                                            },
+                                            {
+                                                "name": "core/instr1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 15,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "core/instr0",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/instr0[15]"
+                                            },
+                                            {
+                                                "name": "core/instr0[14]"
+                                            },
+                                            {
+                                                "name": "core/instr0[13]"
+                                            },
+                                            {
+                                                "name": "core/instr0[12]"
+                                            },
+                                            {
+                                                "name": "core/instr0[11]"
+                                            },
+                                            {
+                                                "name": "core/instr0[10]"
+                                            },
+                                            {
+                                                "name": "core/instr0[9]"
+                                            },
+                                            {
+                                                "name": "core/instr0[8]"
+                                            },
+                                            {
+                                                "name": "core/instr0[7]"
+                                            },
+                                            {
+                                                "name": "core/instr0[6]"
+                                            },
+                                            {
+                                                "name": "core/instr0[5]"
+                                            },
+                                            {
+                                                "name": "core/instr0[4]"
+                                            },
+                                            {
+                                                "name": "core/instr0[3]"
+                                            },
+                                            {
+                                                "name": "core/instr0[2]"
+                                            },
+                                            {
+                                                "name": "core/instr0[1]"
+                                            },
+                                            {
+                                                "name": "core/instr0[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "core/rx_shift",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/rx_shift[31]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[30]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[29]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[28]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[27]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[26]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[25]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[24]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[23]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[22]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[21]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[20]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[19]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[18]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[17]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[16]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[15]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[14]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[13]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[12]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[11]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[10]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[9]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[8]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[7]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[6]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[5]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[4]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[3]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[2]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[1]"
+                                            },
+                                            {
+                                                "name": "core/rx_shift[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "core/tx_shift",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/tx_shift[31]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[30]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[29]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[28]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[27]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[26]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[25]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[24]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[23]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[22]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[21]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[20]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[19]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[18]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[17]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[16]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[15]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[14]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[13]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[12]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[11]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[10]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[9]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[8]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[7]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[6]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[5]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[4]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[3]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[2]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[1]"
+                                            },
+                                            {
+                                                "name": "core/tx_shift[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "core/pop1",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "core/tx0",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "core/rx1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/rx1[7]"
+                                            },
+                                            {
+                                                "name": "core/rx1[6]"
+                                            },
+                                            {
+                                                "name": "core/rx1[5]"
+                                            },
+                                            {
+                                                "name": "core/rx1[4]"
+                                            },
+                                            {
+                                                "name": "core/rx1[3]"
+                                            },
+                                            {
+                                                "name": "core/rx1[2]"
+                                            },
+                                            {
+                                                "name": "core/rx1[1]"
+                                            },
+                                            {
+                                                "name": "core/rx1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "core/wdata",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "core/wdata[7]"
+                                            },
+                                            {
+                                                "name": "core/wdata[6]"
+                                            },
+                                            {
+                                                "name": "core/wdata[5]"
+                                            },
+                                            {
+                                                "name": "core/wdata[4]"
+                                            },
+                                            {
+                                                "name": "core/wdata[3]"
+                                            },
+                                            {
+                                                "name": "core/wdata[2]"
+                                            },
+                                            {
+                                                "name": "core/wdata[1]"
+                                            },
+                                            {
+                                                "name": "core/wdata[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
