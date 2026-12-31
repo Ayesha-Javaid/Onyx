@@ -1,0 +1,445 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Mon Dec 28 17:50:15 2026
+# Process ID: 18832
+# Current directory: D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1
+# Command line: vivado.exe -log arty.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source arty.tcl
+# Log file: D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1/arty.vds
+# Journal file: D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source arty.tcl -notrace
+Command: synth_design -top arty -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 18480
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1182.656 ; gain = 56.102
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'arty' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:1]
+	Parameter LOAD bound to: 0 - type: integer 
+	Parameter CONFIG bound to: 1 - type: integer 
+	Parameter GO bound to: 2 - type: integer 
+	Parameter SEND bound to: 3 - type: integer 
+	Parameter CHECK0 bound to: 4 - type: integer 
+	Parameter ACK bound to: 5 - type: integer 
+	Parameter CHECK1 bound to: 6 - type: integer 
+	Parameter DATA bound to: 7 - type: integer 
+	Parameter PREP bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [D:/Xilinx/vivado/2020.2/scripts/rt/data/unisim_comp.v:40118]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 9.000000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 15.000000 - type: double 
+	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT1_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT1_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT1_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT2_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT2_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT2_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT3_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT3_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT3_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT4_CASCADE bound to: FALSE - type: string 
+	Parameter CLKOUT4_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT4_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT4_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT5_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT5_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT5_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT6_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT6_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT6_PHASE bound to: 0.000000 - type: double 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter REF_JITTER1 bound to: 0.010000 - type: double 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (1#1) [D:/Xilinx/vivado/2020.2/scripts/rt/data/unisim_comp.v:40118]
+WARNING: [Synth 8-7071] port 'CLKFBOUTB' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT0B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT1' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT1B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT2' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT2B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT3' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT3B' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT4' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT5' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7071] port 'CLKOUT6' of module 'MMCME2_BASE' is unconnected for instance 'mmcm' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+WARNING: [Synth 8-7023] instance 'mmcm' of module 'MMCME2_BASE' has 18 connections declared, but only 7 given [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [D:/Xilinx/vivado/2020.2/scripts/rt/data/unisim_comp.v:1083]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (2#1) [D:/Xilinx/vivado/2020.2/scripts/rt/data/unisim_comp.v:1083]
+INFO: [Synth 8-6157] synthesizing module 'onyx_dual' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'onyx_events' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_io.sv:29]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_events' (3#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_io.sv:29]
+INFO: [Synth 8-6157] synthesizing module 'onyx_engine' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_engine.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'onyx_decoder' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_decoder.sv:1]
+INFO: [Synth 8-226] default block is never used [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_decoder.sv:20]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_decoder' (4#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_decoder.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'onyx_fifo' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_io.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_fifo' (5#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_io.sv:2]
+INFO: [Synth 8-226] default block is never used [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_engine.sv:245]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_engine' (6#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_engine.sv:1]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:152]
+INFO: [Synth 8-6157] synthesizing module 'onyx_ila' [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1/.Xil/Vivado-18832-DESKTOP-LQL7JHU/realtime/onyx_ila_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_ila' (7#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1/.Xil/Vivado-18832-DESKTOP-LQL7JHU/realtime/onyx_ila_stub.v:6]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'scope'. This will prevent further optimization [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:152]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'engine1'. This will prevent further optimization [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:124]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'engine0'. This will prevent further optimization [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:92]
+INFO: [Synth 8-6155] done synthesizing module 'onyx_dual' (8#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/onyx_dual.sv:3]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:50]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:77]
+INFO: [Synth 8-6155] done synthesizing module 'arty' (9#1) [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.sv:1]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1265.203 ; gain = 138.648
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1283.133 ; gain = 156.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1283.133 ; gain = 156.578
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.142 . Memory (MB): peak = 1283.133 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [d:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.gen/sources_1/ip/onyx_ila/onyx_ila/onyx_ila_in_context.xdc] for cell 'core/scope'
+Finished Parsing XDC File [d:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.gen/sources_1/ip/onyx_ila/onyx_ila/onyx_ila_in_context.xdc] for cell 'core/scope'
+Parsing XDC File [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.xdc]
+Finished Parsing XDC File [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/arty.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/arty_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/arty_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1388.293 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 1388.293 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1388.293 ; gain = 261.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1388.293 ; gain = 261.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for core/scope. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1388.293 ; gain = 261.738
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'arty'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    LOAD |                             0000 |                             0000
+                  CONFIG |                             0001 |                             0001
+                      GO |                             0010 |                             0010
+                    PREP |                             0011 |                             1000
+                    SEND |                             0100 |                             0011
+                  CHECK0 |                             0101 |                             0100
+                     ACK |                             0110 |                             0101
+                  CHECK1 |                             0111 |                             0110
+                    DATA |                             1000 |                             0111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'arty'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 1388.293 ; gain = 261.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 8     
+	   3 Input   16 Bit       Adders := 2     
+	   2 Input   10 Bit       Adders := 3     
+	   2 Input    9 Bit       Adders := 6     
+	   2 Input    8 Bit       Adders := 3     
+	   2 Input    6 Bit       Adders := 4     
+	   2 Input    3 Bit       Adders := 8     
++---XORs : 
+	   2 Input     16 Bit         XORs := 2     
++---Registers : 
+	               32 Bit    Registers := 5     
+	               16 Bit    Registers := 14    
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 15    
+	                6 Bit    Registers := 8     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 6     
+	                1 Bit    Registers := 28    
++---RAMs : 
+	               4K Bit	(256 X 16 bit)          RAMs := 2     
+	              128 Bit	(4 X 32 bit)          RAMs := 4     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 36    
+	   4 Input   32 Bit        Muxes := 8     
+	  11 Input   32 Bit        Muxes := 1     
+	   9 Input   32 Bit        Muxes := 1     
+	   9 Input   17 Bit        Muxes := 1     
+	  14 Input   16 Bit        Muxes := 12    
+	  22 Input   16 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 54    
+	   4 Input   16 Bit        Muxes := 10    
+	   8 Input   16 Bit        Muxes := 6     
+	  15 Input   16 Bit        Muxes := 8     
+	   3 Input   16 Bit        Muxes := 8     
+	 221 Input   16 Bit        Muxes := 1     
+	  14 Input   12 Bit        Muxes := 2     
+	   9 Input   10 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 5     
+	  14 Input    8 Bit        Muxes := 2     
+	   4 Input    8 Bit        Muxes := 10    
+	   2 Input    8 Bit        Muxes := 43    
+	   6 Input    8 Bit        Muxes := 8     
+	   8 Input    8 Bit        Muxes := 4     
+	  15 Input    8 Bit        Muxes := 4     
+	  15 Input    6 Bit        Muxes := 4     
+	   2 Input    6 Bit        Muxes := 4     
+	  14 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 2     
+	  13 Input    4 Bit        Muxes := 1     
+	   9 Input    4 Bit        Muxes := 2     
+	  14 Input    3 Bit        Muxes := 4     
+	  13 Input    3 Bit        Muxes := 1     
+	  14 Input    2 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 9     
+	  14 Input    1 Bit        Muxes := 16    
+	  28 Input    1 Bit        Muxes := 6     
+	  21 Input    1 Bit        Muxes := 2     
+	  15 Input    1 Bit        Muxes := 18    
+	   2 Input    1 Bit        Muxes := 67    
+	   8 Input    1 Bit        Muxes := 7     
+	   4 Input    1 Bit        Muxes := 6     
+	   6 Input    1 Bit        Muxes := 12    
+	  16 Input    1 Bit        Muxes := 14    
+	  17 Input    1 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 2     
+	  13 Input    1 Bit        Muxes := 3     
+	   9 Input    1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:10 ; elapsed = 00:01:12 . Memory (MB): peak = 1400.324 ; gain = 273.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping	Report (see note below)
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|core        | mem1_reg   | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
+|core        | mem0_reg   | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping	Report (see note below)
++-------------+-------------+-----------+----------------------+-------------+
+|Module Name  | RTL Object  | Inference | Size (Depth x Width) | Primitives  | 
++-------------+-------------+-----------+----------------------+-------------+
+|onyx_engine: | txq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | rxq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | txq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | rxq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
++-------------+-------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:17 ; elapsed = 00:01:19 . Memory (MB): peak = 1400.324 ; gain = 273.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:36 ; elapsed = 00:01:39 . Memory (MB): peak = 1603.844 ; gain = 477.289
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping	Report
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|core        | mem1_reg   | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
+|core        | mem0_reg   | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping	Report
++-------------+-------------+-----------+----------------------+-------------+
+|Module Name  | RTL Object  | Inference | Size (Depth x Width) | Primitives  | 
++-------------+-------------+-----------+----------------------+-------------+
+|onyx_engine: | txq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | rxq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | txq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
+|onyx_engine: | rxq/mem_reg | Implied   | 4 x 32               | RAM32M x 6	 | 
++-------------+-------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance core/mem1_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core/mem0_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:39 ; elapsed = 00:01:42 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |onyx_ila      |         1|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+------------+------+
+|      |Cell        |Count |
++------+------------+------+
+|1     |onyx_ila    |     1|
+|2     |BUFG        |     2|
+|3     |CARRY4      |   115|
+|4     |LUT1        |    46|
+|5     |LUT2        |   261|
+|6     |LUT3        |   393|
+|7     |LUT4        |   648|
+|8     |LUT5        |   506|
+|9     |LUT6        |  1757|
+|10    |MMCME2_BASE |     1|
+|11    |MUXF7       |    18|
+|12    |RAM32M      |    24|
+|13    |RAMB18E1    |     2|
+|14    |FDCE        |     4|
+|15    |FDRE        |   651|
+|16    |FDSE        |     7|
+|17    |IBUF        |     3|
+|18    |IOBUF       |     3|
+|19    |OBUF        |    16|
++------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:44 ; elapsed = 00:01:47 . Memory (MB): peak = 1604.914 ; gain = 478.359
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:27 ; elapsed = 00:01:42 . Memory (MB): peak = 1604.914 ; gain = 373.199
+Synthesis Optimization Complete : Time (s): cpu = 00:01:45 ; elapsed = 00:01:48 . Memory (MB): peak = 1604.914 ; gain = 478.359
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.084 . Memory (MB): peak = 1612.770 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 163 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1612.797 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 28 instances were transformed.
+  IOBUF => IOBUF (IBUF, OBUFT): 3 instances
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 24 instances
+
+INFO: [Common 17-83] Releasing license: Synthesis
+47 Infos, 13 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:55 ; elapsed = 00:02:02 . Memory (MB): peak = 1612.797 ; gain = 486.242
+INFO: [Common 17-600] The following parameters have non-default value.
+tcl.collectionResultDisplayLimit
+INFO: [Common 17-1381] The checkpoint 'D:/onyx/Onyx/fpga/I2C/i2c_read_and_clock_stretching/vivado100/Onyx.runs/synth_1/arty.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file arty_utilization_synth.rpt -pb arty_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 28 17:52:32 2026...
