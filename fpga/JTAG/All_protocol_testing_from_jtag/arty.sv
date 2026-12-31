@@ -15,7 +15,12 @@ module arty(input wire CLK100MHZ,ck_rst,tck,tms,tdi,output wire tdo,output wire 
   (* ASYNC_REG="TRUE" *) reg [3:0] ready=0;
   always @(posedge clk or negedge locked)
     if(!locked) ready<=0; else ready<={ready[2:0],1'b1};
-  wire rst_n=ready[3];
+  // Only synchronous registers drive the core reset and BRAM control cone.
+  // Keep the asynchronous release chain above to retain a short lock loss.
+  (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] core_ready=0;
+  always @(posedge clk) core_ready <= {core_ready[0],ready[3]};
+  wire rst_n=core_ready[1];
+  wire pads_ready=ready[3] && rst_n;
   reg [25:0] count;
   always @(posedge clk) if(!rst_n) count<=0; else count<=count+1'b1;
   wire [7:0] pins,oe;
@@ -23,12 +28,12 @@ module arty(input wire CLK100MHZ,ck_rst,tck,tms,tdi,output wire tdo,output wire 
   wire [7:0] sense;
   onyx_top tap(.clk(clk),.rst_n(rst_n),.tck(tck),.tms(tms),.tdi(tdi),
     .tdo(q),.tdo_oe(en),.gpio_in(sense),.gpio_out(pins),.gpio_oe(oe));
-  assign tdo=en & q;
-  assign led={oe[0],pins[0],count[24],rst_n};
-  assign ja[0]=oe[0]?pins[0]:1'bz;
-  assign ja[1]=oe[1]?pins[1]:1'bz;
-  assign ja[2]=oe[4]?1'b0:oe[2]?pins[2]:1'bz;
-  assign ja[3]=oe[3]?pins[3]:1'bz;
+  assign tdo=pads_ready & en & q;
+  assign led={oe[0],pins[0],count[24],pads_ready};
+  assign ja[0]=!pads_ready ? 1'bz : oe[0]?pins[0]:1'bz;
+  assign ja[1]=!pads_ready ? 1'bz : oe[1]?pins[1]:1'bz;
+  assign ja[2]=!pads_ready ? 1'bz : oe[4]?1'b0:oe[2]?pins[2]:1'bz;
+  assign ja[3]=!pads_ready ? 1'bz : oe[3]?pins[3]:1'bz;
   // P4 is the target clock request. Toggle once per extended target hold.
   reg [10:0] held;
   reg marker;
