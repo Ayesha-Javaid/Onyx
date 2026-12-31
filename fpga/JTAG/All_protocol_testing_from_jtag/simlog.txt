@@ -1,0 +1,16 @@
+PASS LED high and low
+PASS running-bank protection
+PASS FIFO 0 9 ordered words, overflow and underflow rejected
+PASS FIFO 1 9 ordered words, overflow and underflow rejected
+PASS event 0 request and event 1 acknowledgement
+PASS stress 32 payload accesses, 16 echoes
+PASS UART 1 Mbaud loopback 4
+PASS SPI MHz 1 4
+PASS SPI MHz 2 4
+PASS SPI MHz 3 4
+PASS SPI MHz 5 4
+PASS I2C write 4
+PASS I2C read 4
+PASS I2C stretch 4
+PASS UART 1 Mbaud loopback 4
+PASS ALL - LD6 blinking
