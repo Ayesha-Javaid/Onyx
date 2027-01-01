@@ -1,0 +1,14 @@
+    PIN P0, HIGH [59]  ; 00 807B
+L_01:
+    PULL OSR  ; 01 A800
+    PIN P0, LOW [59]  ; 02 803B
+    OUT P0 [59]  ; 03 403B
+    OUT P0 [59]  ; 04 403B
+    OUT P0 [59]  ; 05 403B
+    OUT P0 [59]  ; 06 403B
+    OUT P0 [59]  ; 07 403B
+    OUT P0 [59]  ; 08 403B
+    OUT P0 [59]  ; 09 403B
+    OUT P0 [59]  ; 0A 403B
+    PIN P0, HIGH [56]  ; 0B 8078
+    JMP L_01  ; 0C 5001

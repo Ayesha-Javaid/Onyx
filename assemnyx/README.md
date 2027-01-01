@@ -1,4 +1,4 @@
-# Assemnyx — The Onyx assembler • v0.1.1
+# Assemnyx - The Onyx assembler • v0.1.1
 
 A two-pass Python assembler for the Onyx dual-engine design in Ayesha-Javaid/Onyx, commit f821b36, fpga/JTAG/All_protocol_testing_from_jtag. Assemble one bank at a time. Each bank contains up to 256 unsigned 16-bit instructions.
 

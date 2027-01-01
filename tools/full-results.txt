@@ -1,0 +1,18 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+OnyxSim
+PASS dual FIFO echo
+PASS events
+PASS uart 256
+PASS spi_1mhz 256
+PASS spi_2mhz 256
+PASS spi_3mhz 256
+PASS spi_5mhz 256
+PASS write 256
+PASS read 256
+PASS stretch 256
+PASS uart 256
+PASS ALL 2304 protocol cases

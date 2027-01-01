@@ -1,0 +1,13 @@
+PASS 128 cycles x 12 fields vs onyx_engine.sv
+PASS dual FIFO echo
+PASS events
+PASS uart 1
+PASS spi_1mhz 1
+PASS spi_2mhz 1
+PASS spi_3mhz 1
+PASS spi_5mhz 1
+PASS write 1
+PASS read 1
+PASS stretch 1
+PASS uart 1
+PASS ALL 9 protocol cases

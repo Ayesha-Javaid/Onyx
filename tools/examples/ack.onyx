@@ -1,0 +1,5 @@
+.program ack
+EVENT TAKE, 0
+EVENT SET, 1
+PIN P4, HIGH
+HALT

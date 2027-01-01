@@ -1,0 +1,15 @@
+.program spi_2mhz
+SET PINS, 8
+SET OE, 13
+again:
+    PULL OSR
+    PIN P3, LOW [14]
+    .repeat 8
+        OUT P0 SIDE LOW [14]
+        IN P1 SIDE HIGH [14]
+    .endrepeat
+    PIN P2, LOW [14]
+    PIN P3, HIGH [14]
+    MOV ISR, ISR_TOP
+    PUSH ISR
+    JMP again

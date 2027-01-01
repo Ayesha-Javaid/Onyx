@@ -1,0 +1,8 @@
+.program blink
+PIN P0, LOW
+again: SET X, 156
+SET XH, 28
+waitbit: DELAY 4095
+LOOP X, waitbit
+PIN P0, TOGGLE
+JMP again
