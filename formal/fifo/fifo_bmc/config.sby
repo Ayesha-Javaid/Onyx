@@ -1,0 +1,18 @@
+
+[options]
+mode bmc
+depth 10
+
+
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv onyx_io.sv
+read -formal -sv fifo_formal.sv
+prep -top fifo_formal
+
+[files]
+../../src/onyx_io.sv
+fifo_formal.sv

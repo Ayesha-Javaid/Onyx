@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2027-01-01T14:40:41" hostname="DESKTOP-LQL7JHU" package="fifo" id="0" name="bmc" tests="11" errors="0" failures="0" time="3" skipped="4">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="bmc" name="build execution" time="0">
+</testcase>
+<testcase classname="bmc" name="Property COVER in fifo_formal at fifo_formal.sv:113.13-113.24" time="0" type="COVER" location="fifo_formal.sv:113.13-113.24" id="_witness_.check_fifo_formal_sv_113_cover_36">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property COVER in fifo_formal at fifo_formal.sv:115.13-115.31" time="0" type="COVER" location="fifo_formal.sv:115.13-115.31" id="_witness_.check_fifo_formal_sv_115_cover_37">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property COVER in fifo_formal at fifo_formal.sv:117.13-117.33" time="0" type="COVER" location="fifo_formal.sv:117.13-117.33" id="_witness_.check_fifo_formal_sv_117_cover_39">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property COVER in fifo_formal at fifo_formal.sv:119.13-119.50" time="0" type="COVER" location="fifo_formal.sv:119.13-119.50" id="_witness_.check_fifo_formal_sv_119_cover_41">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:79.13-79.31" time="0" type="ASSERT" location="fifo_formal.sv:79.13-79.31" id="_witness_.check_fifo_formal_sv_79_assert_17">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:83.13-83.37" time="0" type="ASSERT" location="fifo_formal.sv:83.13-83.37" id="_witness_.check_fifo_formal_sv_83_assert_19">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:87.13-87.42" time="0" type="ASSERT" location="fifo_formal.sv:87.13-87.42" id="_witness_.check_fifo_formal_sv_87_assert_22">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:91.13-91.41" time="0" type="ASSERT" location="fifo_formal.sv:91.13-91.41" id="_witness_.check_fifo_formal_sv_91_assert_25">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:97.17-97.30" time="0" type="ASSERT" location="fifo_formal.sv:97.17-97.30" id="_witness_.check_fifo_formal_sv_97_assert_29">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:98.17-98.30" time="0" type="ASSERT" location="fifo_formal.sv:98.17-98.30" id="_witness_.check_fifo_formal_sv_98_assert_30">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in fifo_formal at fifo_formal.sv:99.17-99.35" time="0" type="ASSERT" location="fifo_formal.sv:99.17-99.35" id="_witness_.check_fifo_formal_sv_99_assert_32">
+</testcase>
+<system-out>SBY 14:40:37 [fifo_bmc] Removing directory '/home/ayeshatalha/librelane/mydesign/Onyx/formal/fifo/fifo_bmc'.
+SBY 14:40:37 [fifo_bmc] Copy '/home/ayeshatalha/librelane/mydesign/Onyx/formal/fifo/../../src/onyx_io.sv' to '/home/ayeshatalha/librelane/mydesign/Onyx/formal/fifo/fifo_bmc/src/onyx_io.sv'.
+SBY 14:40:37 [fifo_bmc] Copy '/home/ayeshatalha/librelane/mydesign/Onyx/formal/fifo/fifo_formal.sv' to '/home/ayeshatalha/librelane/mydesign/Onyx/formal/fifo/fifo_bmc/src/fifo_formal.sv'.
+SBY 14:40:37 [fifo_bmc] engine_0: smtbmc z3
+SBY 14:40:37 [fifo_bmc] base: starting process &quot;cd fifo_bmc/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:40:38 [fifo_bmc] base: finished (returncode=0)
+SBY 14:40:38 [fifo_bmc] prep: starting process &quot;cd fifo_bmc/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:40:38 [fifo_bmc] prep: finished (returncode=0)
+SBY 14:40:38 [fifo_bmc] smt2: starting process &quot;cd fifo_bmc/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:40:38 [fifo_bmc] smt2: finished (returncode=0)
+SBY 14:40:38 [fifo_bmc] engine_0: starting process &quot;cd fifo_bmc; yosys-smtbmc -s z3 --presat --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 14:40:38 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 14:40:39 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 14:40:39 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 14:40:39 [fifo_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 14:40:39 [fifo_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 14:40:39 [fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY 14:40:40 [fifo_bmc] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY 14:40:40 [fifo_bmc] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY 14:40:41 [fifo_bmc] engine_0: ##   0:00:02  Status: passed
+SBY 14:40:41 [fifo_bmc] engine_0: finished (returncode=0)
+SBY 14:40:41 [fifo_bmc] engine_0: Status returned by engine: pass
+SBY 14:40:41 [fifo_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 14:40:41 [fifo_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 14:40:41 [fifo_bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY 14:40:41 [fifo_bmc] summary: engine_0 did not produce any traces
+SBY 14:40:41 [fifo_bmc] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

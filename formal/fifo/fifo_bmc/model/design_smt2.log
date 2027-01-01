@@ -1,0 +1,136 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd37d0ec61bb38fc1a85fd6a2fde48fcd1, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fifo_formal'. Setting top module to fifo_formal.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+
+2.2. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+Removed 0 unused modules.
+Module fifo_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== fifo_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+      116 wire bits
+       12 public wires
+       76 public wire bits
+        1 ports
+        1 port bits
+       49 cells
+        1   $add
+        1   $anyinit
+        4   $anyseq
+        7   $assert
+        2   $assume
+        5   $eq
+       11   $ff
+        1   $initstate
+        1   $le
+        3   $logic_and
+        4   $logic_not
+        1   $lt
+        4   $mux
+        1   $not
+        1   $pmux
+        1   $reduce_bool
+        1   $sub
+        1 submodules
+        1   onyx_fifo
+
+=== onyx_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       32 wires
+      300 wire bits
+       14 public wires
+      144 public wire bits
+        8 ports
+       70 port bits
+       28 cells
+        2   $add
+        2   $anyinit
+        4   $anyseq
+        1   $assume
+        2   $eq
+        2   $logic_and
+        2   $logic_not
+        1   $mem_v2
+       10   $mux
+        2   $not
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       77 fifo_formal
+       28 onyx_fifo
+
+        +----------Count including submodules.
+        | 
+       76 wires
+      416 wire bits
+       26 public wires
+      220 public wire bits
+        9 ports
+       71 port bits
+        - memories
+        - memory bits
+        - processes
+       77 cells
+        3   $add
+        3   $anyinit
+        8   $anyseq
+        7   $assert
+        3   $assume
+        7   $eq
+       11   $ff
+        1   $initstate
+        1   $le
+        5   $logic_and
+        6   $logic_not
+        1   $lt
+        1   $mem_v2
+       14   $mux
+        3   $not
+        1   $pmux
+        1   $reduce_bool
+        1   $sub
+        1 submodules
+        1   onyx_fifo
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module onyx_fifo.
+Creating SMT-LIBv2 representation of module fifo_formal.
+
+End of script. Logfile hash: 1976c44b9d, time: 0.04s, user: 0.02s, system: 0.04s, MEM: 28.96 MB peak
+Yosys 0.71 (git sha1 b4c586fd37d0ec61bb38fc1a85fd6a2fde48fcd1, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 50% 2x write_smt2 (0 sec), 26% 2x read_rtlil (0 sec), ...

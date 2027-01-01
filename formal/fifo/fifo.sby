@@ -1,0 +1,28 @@
+
+[tasks]
+bmc
+prove
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 10
+
+prove: mode prove
+
+cover: mode cover
+cover: depth 20
+
+[engines]
+bmc: smtbmc z3
+prove: abc pdr
+cover: smtbmc z3
+
+[script]
+read -formal -sv onyx_io.sv
+read -formal -sv fifo_formal.sv
+prep -top fifo_formal
+
+[files]
+../../src/onyx_io.sv
+fifo_formal.sv

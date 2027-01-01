@@ -1,0 +1,415 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd37d0ec61bb38fc1a85fd6a2fde48fcd1, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: onyx_io.sv
+Parsing formal SystemVerilog input from `onyx_io.sv' to AST representation.
+Storing AST representation for module `$abstract\onyx_fifo'.
+Storing AST representation for module `$abstract\onyx_events'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fifo_formal.sv
+Parsing formal SystemVerilog input from `fifo_formal.sv' to AST representation.
+Storing AST representation for module `$abstract\fifo_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fifo_formal'.
+Generating RTLIL representation for module `\fifo_formal'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \fifo_formal
+
+3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\onyx_fifo'.
+Generating RTLIL representation for module `\onyx_fifo'.
+
+3.2.3. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+
+3.2.4. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+Removing unused module `$abstract\fifo_formal'.
+Removing unused module `$abstract\onyx_events'.
+Removing unused module `$abstract\onyx_fifo'.
+Removed 3 unused modules.
+Module fifo_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $fifo_formal.sv:50$proc$11 in module fifo_formal.
+Marked 2 switch rules as full_case in process $onyx_io.sv:14$proc$56 in module onyx_fifo.
+Removed a total of 0 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 7 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fifo_formal.$fifo_formal.sv:38$proc$50'.
+  Set init value: \past_valid = 1'0
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:38$proc$50'.
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:34$proc$47'.
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:109$proc$34'.
+     1/4: $fifo_formal.sv:119$cover$41_EN
+     2/4: $fifo_formal.sv:117$cover$39_EN
+     3/4: $fifo_formal.sv:115$cover$37_EN
+     4/4: $fifo_formal.sv:113$cover$36_EN
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:73$proc$15'.
+     1/7: $fifo_formal.sv:99$assert$32_EN
+     2/7: $fifo_formal.sv:98$assert$30_EN
+     3/7: $fifo_formal.sv:97$assert$29_EN
+     4/7: $fifo_formal.sv:91$assert$25_EN
+     5/7: $fifo_formal.sv:87$assert$22_EN
+     6/7: $fifo_formal.sv:83$assert$19_EN
+     7/7: $fifo_formal.sv:79$assert$17_EN
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:50$proc$11'.
+     1/1: $0\count[2:0]
+Creating decoders for process `\fifo_formal.$fifo_formal.sv:40$proc$6'.
+Creating decoders for process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+     1/8: $2$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$68
+     2/8: $2$memwr$\mem$onyx_io.sv:20$51_DATA[31:0]$67
+     3/8: $2$memwr$\mem$onyx_io.sv:20$51_ADDR[1:0]$66
+     4/8: $1$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$63
+     5/8: $1$memwr$\mem$onyx_io.sv:20$51_DATA[31:0]$62
+     6/8: $1$memwr$\mem$onyx_io.sv:20$51_ADDR[1:0]$61
+     7/8: $0\rd[2:0]
+     8/8: $0\wr[2:0]
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo_formal.$past$fifo_formal.sv:95$1$0' using process `\fifo_formal.$fifo_formal.sv:73$proc$15'.
+  created $dff cell `$procdff$146' with positive edge clock.
+Creating register for signal `\fifo_formal.\count' using process `\fifo_formal.$fifo_formal.sv:50$proc$11'.
+  created $dff cell `$procdff$147' with positive edge clock.
+Creating register for signal `\fifo_formal.\past_valid' using process `\fifo_formal.$fifo_formal.sv:40$proc$6'.
+  created $dff cell `$procdff$148' with positive edge clock.
+Creating register for signal `\onyx_fifo.\wr' using process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+  created $dff cell `$procdff$149' with positive edge clock.
+Creating register for signal `\onyx_fifo.\rd' using process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+  created $dff cell `$procdff$150' with positive edge clock.
+Creating register for signal `\onyx_fifo.$memwr$\mem$onyx_io.sv:20$51_ADDR' using process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+  created $dff cell `$procdff$151' with positive edge clock.
+Creating register for signal `\onyx_fifo.$memwr$\mem$onyx_io.sv:20$51_DATA' using process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+  created $dff cell `$procdff$152' with positive edge clock.
+Creating register for signal `\onyx_fifo.$memwr$\mem$onyx_io.sv:20$51_EN' using process `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+  created $dff cell `$procdff$153' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fifo_formal.$fifo_formal.sv:38$proc$50'.
+Removing empty process `fifo_formal.$fifo_formal.sv:34$proc$47'.
+Found and cleaned up 1 empty switch in `\fifo_formal.$fifo_formal.sv:109$proc$34'.
+Removing empty process `fifo_formal.$fifo_formal.sv:109$proc$34'.
+Found and cleaned up 2 empty switches in `\fifo_formal.$fifo_formal.sv:73$proc$15'.
+Removing empty process `fifo_formal.$fifo_formal.sv:73$proc$15'.
+Found and cleaned up 2 empty switches in `\fifo_formal.$fifo_formal.sv:50$proc$11'.
+Removing empty process `fifo_formal.$fifo_formal.sv:50$proc$11'.
+Removing empty process `fifo_formal.$fifo_formal.sv:40$proc$6'.
+Found and cleaned up 3 empty switches in `\onyx_fifo.$onyx_io.sv:14$proc$56'.
+Removing empty process `onyx_fifo.$onyx_io.sv:14$proc$56'.
+Cleaned up 8 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+<suppressed ~7 debug messages>
+Optimizing module onyx_fifo.
+<suppressed ~8 debug messages>
+
+3.4. Executing FUTURE pass.
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+Optimizing module onyx_fifo.
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_formal...
+Checking module onyx_fifo...
+Found and reported 0 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_formal..
+Finding unused cells or wires in module \onyx_fifo..
+Removed 6 unused cells and 70 unused wires.
+<suppressed ~8 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+Optimizing module onyx_fifo.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_formal'.
+Computing hashes of 62 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+Computing hashes of 60 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\onyx_fifo'.
+Computing hashes of 26 cells of `\onyx_fifo'.
+Finding duplicate cells in `\onyx_fifo'.
+Removed a total of 2 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \onyx_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$124.
+    dead port 2/2 on $mux $procmux$118.
+    dead port 2/2 on $mux $procmux$112.
+Removed 3 multiplexer ports.
+<suppressed ~46 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_formal.
+  Optimizing cells in module \onyx_fifo.
+    Consolidated identical input bits for $mux cell $procmux$109:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$109_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$109_Y [0]
+      New connections: $procmux$109_Y [31:1] = { $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] $procmux$109_Y [0] }
+  Optimizing cells in module \onyx_fifo.
+    Consolidated identical input bits for $mux cell $procmux$127:
+      Old ports: A=0, B=$2$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$68, Y=$0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59
+      New ports: A=1'0, B=$procmux$109_Y [0], Y=$0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0]
+      New connections: $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [31:1] = { $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] $0$memwr$\mem$onyx_io.sv:20$51_EN[31:0]$59 [0] }
+  Optimizing cells in module \onyx_fifo.
+Performed a total of 2 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_formal'.
+Computing hashes of 60 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+Computing hashes of 52 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+Computing hashes of 50 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\onyx_fifo'.
+Computing hashes of 23 cells of `\onyx_fifo'.
+Finding duplicate cells in `\onyx_fifo'.
+Removed a total of 10 cells.
+
+3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_formal..
+Finding unused cells or wires in module \onyx_fifo..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~2 debug messages>
+
+3.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+Optimizing module onyx_fifo.
+
+3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \onyx_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_formal.
+  Optimizing cells in module \onyx_fifo.
+Performed a total of 0 changes.
+
+3.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_formal'.
+Computing hashes of 50 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+Finding identical cells in module `\onyx_fifo'.
+Computing hashes of 23 cells of `\onyx_fifo'.
+Finding duplicate cells in `\onyx_fifo'.
+Removed a total of 0 cells.
+
+3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_formal..
+Finding unused cells or wires in module \onyx_fifo..
+
+3.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+Optimizing module onyx_fifo.
+
+3.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from port B of cell fifo_formal.$fifo_formal.sv:47$lt$7 ($lt).
+Removed top 29 bits (of 32) from port B of cell fifo_formal.$fifo_formal.sv:79$le$18 ($le).
+Removed top 1 bits (of 2) from port B of cell fifo_formal.$procmux$103_CMP0 ($eq).
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_formal..
+Finding unused cells or wires in module \onyx_fifo..
+
+3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_formal.
+Optimizing module onyx_fifo.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_formal'.
+Computing hashes of 50 cells of `\fifo_formal'.
+Finding duplicate cells in `\fifo_formal'.
+Finding identical cells in module `\onyx_fifo'.
+Computing hashes of 22 cells of `\onyx_fifo'.
+Finding duplicate cells in `\onyx_fifo'.
+Removed a total of 0 cells.
+
+3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_formal..
+Finding unused cells or wires in module \onyx_fifo..
+
+3.12.4. Finished fast OPT passes.
+
+3.13. Executing SORT pass.
+
+3.14. Printing statistics.
+
+=== fifo_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       41 wires
+      113 wire bits
+       12 public wires
+       76 public wire bits
+        1 ports
+        1 port bits
+       49 cells
+        1   $add
+        4   $anyseq
+       12   $check
+        3   $dff
+        5   $eq
+        1   $le
+        9   $logic_and
+        5   $logic_not
+        1   $lt
+        5   $mux
+        1   $pmux
+        1   $reduce_bool
+        1   $sub
+        1 submodules
+        1   onyx_fifo
+
+=== onyx_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       27 wires
+      231 wire bits
+       10 public wires
+       76 public wire bits
+        8 ports
+       70 port bits
+       22 cells
+        2   $add
+        2   $dff
+        2   $eq
+        2   $logic_and
+        2   $logic_not
+        1   $mem_v2
+       10   $mux
+        1   $not
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       71 fifo_formal
+       22 onyx_fifo
+
+        +----------Count including submodules.
+        | 
+       68 wires
+      344 wire bits
+       22 public wires
+      152 public wire bits
+        9 ports
+       71 port bits
+        - memories
+        - memory bits
+        - processes
+       71 cells
+        3   $add
+        4   $anyseq
+       12   $check
+        5   $dff
+        7   $eq
+        1   $le
+       11   $logic_and
+        7   $logic_not
+        1   $lt
+        1   $mem_v2
+       15   $mux
+        1   $not
+        1   $pmux
+        1   $reduce_bool
+        1   $sub
+        1 submodules
+        1   onyx_fifo
+
+3.15. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_formal...
+Checking module onyx_fifo...
+Found and reported 0 problems.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fifo_formal'. Setting top module to fifo_formal.
+
+4.1. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+
+4.2. Analyzing design hierarchy..
+Top module:  \fifo_formal
+Used module:     \onyx_fifo
+Removed 0 unused modules.
+Module fifo_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5. Executing jny backend.
+
+6. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: 93d2b42f87, time: 0.08s, user: 0.04s, system: 0.15s, MEM: 31.84 MB peak
+Yosys 0.71 (git sha1 b4c586fd37d0ec61bb38fc1a85fd6a2fde48fcd1, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 16% 4x opt_merge (0 sec), 15% 2x opt_reduce (0 sec), ...
