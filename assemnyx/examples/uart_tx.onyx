@@ -1,0 +1,10 @@
+.program uart_tx
+PIN P0, HIGH [59]  ; idle
+next:
+    PULL OSR
+    PIN P0, LOW [59]
+    .repeat 8
+        OUT P0 [59]
+    .endrepeat
+    PIN P0, HIGH [56]
+    JMP next

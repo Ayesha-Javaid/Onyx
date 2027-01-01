@@ -1,0 +1,10 @@
+.program uart_rx
+start:
+    WAIT FALL, P1
+    DELAY 88
+    .repeat 8
+        IN P1 [59]
+    .endrepeat
+    MOV ISR, ISR_TOP
+    PUSH ISR
+    JMP start

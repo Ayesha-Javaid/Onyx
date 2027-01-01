@@ -1,0 +1,4 @@
+.program echo
+again: PULL OSR
+PUSH OSR
+JMP again

@@ -1,0 +1,6 @@
+.program request
+PULL OSR
+EVENT SET, 0
+EVENT TAKE, 1
+PUSH OSR
+HALT
